@@ -4,12 +4,18 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import software.ulpgc.presencia.application.UseCase;
 import software.ulpgc.presencia.application.model.User;
+import software.ulpgc.presencia.application.model.event.RegisterEvent;
+import software.ulpgc.presencia.application.model.event.UserRegistered;
+import software.ulpgc.presencia.application.ports.event.EventPublisher;
 import software.ulpgc.presencia.application.ports.persistence.UserStore;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -18,12 +24,14 @@ class RegisterUserUseCaseTest {
     private static final Instant NOW = Instant.parse("2026-12-14T10:00:00Z");
 
     private FakeUserStore store;
+    private FakeEventPublisher publisher;
     private RegisterUserUseCase useCase;
 
     @BeforeEach
     void setUp() {
         store = new FakeUserStore();
-        useCase = new RegisterUserUseCase(password -> "hashed-" + password, store, () -> NOW);
+        publisher = new FakeEventPublisher();
+        useCase = new RegisterUserUseCase(password -> "hashed-" + password, store, () -> NOW, publisher);
     }
 
     @Test
@@ -96,6 +104,43 @@ class RegisterUserUseCaseTest {
         assertThat(body(output)).isEqualTo("{\"error\":\"a user with this dni or email already exists\"}");
     }
 
+    @Test
+    void publishesUserRegisteredWithPersonIdAndClockTime() {
+        useCase.execute(input(form()));
+
+        assertThat(publisher.events).hasSize(1);
+        assertThat(publisher.events.getFirst()).isInstanceOf(UserRegistered.class);
+        assertThat(publisher.events.getFirst().personId()).isEqualTo(store.savedUser.id());
+        assertThat(publisher.events.getFirst().occurredAt()).isEqualTo(NOW);
+    }
+
+    @Test
+    void publishedEventHasValidUuidAsId() {
+        useCase.execute(input(form()));
+
+        String eventId = publisher.events.getFirst().eventId();
+        assertThat(UUID.fromString(eventId).toString()).isEqualTo(eventId);
+    }
+
+    @Test
+    void doesNotPublishEventWhenUserAlreadyExists() {
+        store.accepts = false;
+
+        useCase.execute(input(form()));
+
+        assertThat(publisher.events).isEmpty();
+    }
+
+    @Test
+    void doesNotPublishEventWhenInputIsInvalid() {
+        Map<String, String> form = form();
+        form.put("dni", "12345678A");
+
+        useCase.execute(input(form));
+
+        assertThat(publisher.events).isEmpty();
+    }
+
     private void assertRejected(String field, String value, String message) {
         Map<String, String> form = form();
         form.put(field, value);
@@ -136,6 +181,15 @@ class RegisterUserUseCaseTest {
             savedUser = user;
             savedHash = passwordHash;
             return accepts;
+        }
+    }
+
+    private static class FakeEventPublisher implements EventPublisher {
+        final List<RegisterEvent> events = new ArrayList<>();
+
+        @Override
+        public void publish(RegisterEvent event) {
+            events.add(event);
         }
     }
 }

@@ -2,6 +2,8 @@ package software.ulpgc.presencia.application.usecase;
 
 import software.ulpgc.presencia.application.UseCase;
 import software.ulpgc.presencia.application.model.User;
+import software.ulpgc.presencia.application.model.event.UserRegistered;
+import software.ulpgc.presencia.application.ports.event.EventPublisher;
 import software.ulpgc.presencia.application.ports.persistence.UserStore;
 import software.ulpgc.presencia.application.ports.security.PasswordHasher;
 import software.ulpgc.presencia.application.ports.system.Clock;
@@ -18,11 +20,13 @@ public class RegisterUserUseCase implements UseCase {
     private final PasswordHasher passwordHasher;
     private final UserStore userStore;
     private final Clock clock;
+    private final EventPublisher publisher;
 
-    public RegisterUserUseCase(PasswordHasher passwordHasher, UserStore userStore, Clock clock) {
+    public RegisterUserUseCase(PasswordHasher passwordHasher, UserStore userStore, Clock clock, EventPublisher publisher) {
         this.passwordHasher = passwordHasher;
         this.userStore = userStore;
         this.clock = clock;
+        this.publisher = publisher;
     }
     @Override
     public Output execute(Input input) {
@@ -38,6 +42,7 @@ public class RegisterUserUseCase implements UseCase {
 
     private Output saveAndRespond(User user, String password) {
         if (!userStore.save(user, passwordHasher.hash(password))) return UseCaseOutput.error(409, "a user with this dni or email already exists");
+        publisher.publish(new UserRegistered(UUID.randomUUID().toString(), clock.now(), user.id()));
         return UseCaseOutput.json(201, "{\"id\":\"" + user.id() + "\"}");
     }
 

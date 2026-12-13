@@ -35,11 +35,14 @@ services:
       DB_USER: register
       DB_PASSWORD: ${REGISTER_DB_PASSWORD:?falta REGISTER_DB_PASSWORD en .env}
       LOG_DIR: /logs
+      LAKE_DIR: /datalake
     volumes:
       - "./logs:/logs"
+      - datalake-data:/datalake
     depends_on:
       mysql-db:
         condition: service_healthy
 
 volumes:
   mysql_data:
+  datalake-data:
