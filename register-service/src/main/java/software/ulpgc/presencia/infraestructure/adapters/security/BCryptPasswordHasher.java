@@ -5,7 +5,7 @@ import software.ulpgc.presencia.application.port.security.PasswordHasher;
 
 public class BCryptPasswordHasher implements PasswordHasher {
 
-    private static final int COST = 32;
+    private static final int COST = 12;
     private static final BCrypt.Hasher hasher = BCrypt.withDefaults();
 
     @Override

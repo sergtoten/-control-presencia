@@ -14,4 +14,4 @@ WORKDIR /app
 COPY --from=build /app/target/register-service-1.0-SNAPSHOT.jar app.jar
 COPY --from=build /app/target/lib ./lib
 EXPOSE 8082
-CMD ["java", "-cp", "app.jar:lib/*", "software.ulpgc.chess.Main"]
+CMD ["java", "-cp", "app.jar:lib/*", "software.ulpgc.presencia.Main"]

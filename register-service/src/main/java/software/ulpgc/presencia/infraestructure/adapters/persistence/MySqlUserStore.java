@@ -9,7 +9,7 @@ public class MySqlUserStore implements UserStore {
     private static final int DUPLICATE_ENTRY = 1062;
 
     private static final String INSERT_USER =
-            "INSERT INTO users (id, username, created_at) VALUES (?, ?, ?)";
+            "INSERT INTO users (id, dni, name, email, created_at) VALUES (?, ?, ?, ?, ?)";
     private static final String INSERT_CREDENTIALS =
             "INSERT INTO credentials (user_id, password_hash) VALUES (?, ?)";
 
