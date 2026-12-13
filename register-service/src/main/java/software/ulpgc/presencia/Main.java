@@ -1,10 +1,9 @@
 package software.ulpgc.presencia;
 
 import io.javalin.Javalin;
-import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 import software.ulpgc.presencia.application.UseCase;
-import software.ulpgc.presencia.application.port.persistence.UserStore;
+import software.ulpgc.presencia.application.ports.persistence.UserStore;
 import software.ulpgc.presencia.application.usecase.RegisterUserUseCase;
 import software.ulpgc.presencia.infraestructure.JavalinFormInput;
 import software.ulpgc.presencia.infraestructure.adapters.persistence.MySqlUserStore;

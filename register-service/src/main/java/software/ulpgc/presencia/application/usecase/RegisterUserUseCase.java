@@ -2,9 +2,9 @@ package software.ulpgc.presencia.application.usecase;
 
 import software.ulpgc.presencia.application.UseCase;
 import software.ulpgc.presencia.application.model.User;
-import software.ulpgc.presencia.application.port.persistence.UserStore;
-import software.ulpgc.presencia.application.port.security.PasswordHasher;
-import software.ulpgc.presencia.application.port.system.Clock;
+import software.ulpgc.presencia.application.ports.persistence.UserStore;
+import software.ulpgc.presencia.application.ports.security.PasswordHasher;
+import software.ulpgc.presencia.application.ports.system.Clock;
 import software.ulpgc.presencia.application.usecase.input.DniReader;
 import software.ulpgc.presencia.application.usecase.input.EmailReader;
 import software.ulpgc.presencia.application.usecase.input.NameReader;

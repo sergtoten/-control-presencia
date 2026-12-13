@@ -1,7 +1,7 @@
 package software.ulpgc.presencia.infraestructure.adapters.security;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
-import software.ulpgc.presencia.application.port.security.PasswordHasher;
+import software.ulpgc.presencia.application.ports.security.PasswordHasher;
 
 public class BCryptPasswordHasher implements PasswordHasher {
 

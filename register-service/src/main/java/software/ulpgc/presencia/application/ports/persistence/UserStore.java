@@ -1,4 +1,4 @@
-package software.ulpgc.presencia.application.port.persistence;
+package software.ulpgc.presencia.application.ports.persistence;
 
 import software.ulpgc.presencia.application.model.User;
 

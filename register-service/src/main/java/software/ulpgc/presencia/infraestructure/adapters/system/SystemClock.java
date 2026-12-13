@@ -1,6 +1,6 @@
 package software.ulpgc.presencia.infraestructure.adapters.system;
 
-import software.ulpgc.presencia.application.port.system.Clock;
+import software.ulpgc.presencia.application.ports.system.Clock;
 
 import java.time.Instant;
 

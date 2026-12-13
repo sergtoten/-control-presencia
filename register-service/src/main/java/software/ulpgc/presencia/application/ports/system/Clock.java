@@ -1,4 +1,4 @@
-package software.ulpgc.presencia.application.port.system;
+package software.ulpgc.presencia.application.ports.system;
 
 import java.time.Instant;
 

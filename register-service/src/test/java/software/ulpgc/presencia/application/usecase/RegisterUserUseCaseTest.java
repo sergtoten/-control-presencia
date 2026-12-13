@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import software.ulpgc.presencia.application.UseCase;
 import software.ulpgc.presencia.application.model.User;
-import software.ulpgc.presencia.application.port.persistence.UserStore;
+import software.ulpgc.presencia.application.ports.persistence.UserStore;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;

@@ -1,7 +1,7 @@
 package software.ulpgc.presencia.infraestructure.adapters.persistence;
 
 import software.ulpgc.presencia.application.model.User;
-import software.ulpgc.presencia.application.port.persistence.UserStore;
+import software.ulpgc.presencia.application.ports.persistence.UserStore;
 
 import java.sql.*;
 
