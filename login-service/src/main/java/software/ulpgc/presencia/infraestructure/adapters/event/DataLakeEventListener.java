@@ -18,7 +18,7 @@ import java.time.ZoneOffset;
 public class DataLakeEventListener implements EventListener {
 
     private static final Logger LOG = LoggerFactory.getLogger(DataLakeEventListener.class);
-    private static final String SOURCE = "register-service";
+    private static final String SOURCE = "login-service";
     private final File root;
     private final Gson gson = new Gson();
 

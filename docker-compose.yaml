@@ -50,6 +50,7 @@ services:
       DB_USER: login
       DB_PASSWORD: ${LOGIN_DB_PASSWORD:?falta LOGIN_DB_PASSWORD en .env}
       LOG_DIR: /logs
+      LAKE_DIR: /datalake
     volumes:
       - "./logs:/logs"
       - datalake-data:/datalake
