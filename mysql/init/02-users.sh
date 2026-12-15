@@ -14,6 +14,7 @@ GRANT SELECT (user_id, organization_id, role) ON ${MYSQL_DATABASE}.memberships T
 
 CREATE USER 'organization'@'%' IDENTIFIED BY '${ORGANIZATION_DB_PASSWORD}';
 GRANT SELECT, INSERT ON ${MYSQL_DATABASE}.organizations       TO 'organization'@'%';
-GRANT SELECT, INSERT ON ${MYSQL_DATABASE}.memberships         TO 'organization'@'%';
+GRANT SELECT, INSERT, DELETE ON ${MYSQL_DATABASE}.memberships TO 'organization'@'%';
 GRANT UPDATE (role) ON ${MYSQL_DATABASE}.memberships TO 'organization'@'%';
+GRANT SELECT (id, dni) ON ${MYSQL_DATABASE}.users TO 'organization'@'%';
 SQL

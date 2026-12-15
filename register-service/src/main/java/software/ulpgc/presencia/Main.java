@@ -5,12 +5,12 @@ import io.javalin.http.Context;
 import software.ulpgc.presencia.application.UseCase;
 import software.ulpgc.presencia.application.ports.persistence.UserStore;
 import software.ulpgc.presencia.application.usecase.RegisterUserUseCase;
-import software.ulpgc.presencia.infraestructure.JavalinFormInput;
-import software.ulpgc.presencia.infraestructure.adapters.event.DataLakeEventListener;
-import software.ulpgc.presencia.infraestructure.adapters.event.SimpleEventPublisher;
-import software.ulpgc.presencia.infraestructure.adapters.persistence.MySqlUserStore;
-import software.ulpgc.presencia.infraestructure.adapters.security.BCryptPasswordHasher;
-import software.ulpgc.presencia.infraestructure.adapters.system.SystemClock;
+import software.ulpgc.presencia.infrastructure.JavalinFormInput;
+import software.ulpgc.presencia.infrastructure.adapters.event.DataLakeEventListener;
+import software.ulpgc.presencia.infrastructure.adapters.event.SimpleEventPublisher;
+import software.ulpgc.presencia.infrastructure.adapters.persistence.MySqlUserStore;
+import software.ulpgc.presencia.infrastructure.adapters.security.BCryptPasswordHasher;
+import software.ulpgc.presencia.infrastructure.adapters.system.SystemClock;
 
 import java.io.File;
 import java.sql.SQLException;
