@@ -25,7 +25,7 @@ class VerifySessionUseCaseTest {
         sessions = new InMemorySessionStore();
         now = new AtomicReference<>(NOW);
         useCase = new VerifySessionUseCase(sessions, now::get);
-        sessions.save(Session.start("token-1", "person-1", NOW, Duration.ofHours(1)));
+        sessions.save(Session.start("token-1", "person-1", NOW));
     }
 
     @Test
@@ -52,7 +52,7 @@ class VerifySessionUseCaseTest {
 
     @Test
     void rejectsExpiredSessionAndDeletesIt() {
-        now.set(NOW.plus(Duration.ofHours(1)));
+        now.set(NOW.plus(Duration.ofHours(24)));
 
         UseCase.Output output = useCase.execute(token("token-1"));
 
@@ -62,7 +62,7 @@ class VerifySessionUseCaseTest {
 
     @Test
     void sessionStillValidJustBeforeExpiration() {
-        now.set(NOW.plus(Duration.ofHours(1)).minusSeconds(1));
+        now.set(NOW.plus(Duration.ofHours(24)).minusSeconds(1));
 
         assertThat(useCase.execute(token("token-1")).status()).isEqualTo(200);
     }

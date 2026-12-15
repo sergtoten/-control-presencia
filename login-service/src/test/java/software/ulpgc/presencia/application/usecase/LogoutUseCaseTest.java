@@ -7,7 +7,6 @@ import software.ulpgc.presencia.application.model.Session;
 import software.ulpgc.presencia.application.model.event.LoggedOut;
 
 import java.nio.charset.StandardCharsets;
-import java.time.Duration;
 import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -25,7 +24,7 @@ class LogoutUseCaseTest {
         sessions = new InMemorySessionStore();
         publisher = new RecordingEventPublisher();
         useCase = new LogoutUseCase(sessions, publisher, () -> NOW);
-        sessions.save(Session.start("token-1", "person-1", NOW, Duration.ofHours(1)));
+        sessions.save(Session.start("token-1", "person-1", NOW));
     }
 
     @Test

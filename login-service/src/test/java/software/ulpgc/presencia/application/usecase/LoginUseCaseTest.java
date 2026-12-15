@@ -21,7 +21,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 class LoginUseCaseTest {
 
     private static final Instant NOW = Instant.parse("2026-12-14T10:00:00Z");
-    private static final Duration DURATION = Duration.ofHours(24);
 
     private InMemorySessionStore sessions;
     private RecordingEventPublisher publisher;
@@ -35,7 +34,7 @@ class LoginUseCaseTest {
         publisher = new RecordingEventPublisher();
         verifiedHashes = new ArrayList<>();
         lookedUpIdentifiers = new ArrayList<>();
-        useCase = useCaseWith(DURATION);
+        useCase = createUseCase();
     }
 
     @Test
@@ -47,20 +46,13 @@ class LoginUseCaseTest {
     }
 
     @Test
-    void savesSessionWithClockTimeAndConfiguredDuration() {
+    void savesSessionWithClockTimeAnd24HourDuration() {
         useCase.execute(input("12345678Z", "secret123"));
 
         Session session = sessions.sessions.get("token-1");
         assertThat(session.personId()).isEqualTo("person-1");
         assertThat(session.createdAt()).isEqualTo(NOW);
-        assertThat(session.expiresAt()).isEqualTo(NOW.plus(DURATION));
-    }
-
-    @Test
-    void sessionExpiresAfterTheConfiguredDuration() {
-        useCaseWith(Duration.ofMinutes(30)).execute(input("12345678Z", "secret123"));
-
-        assertThat(sessions.sessions.get("token-1").expiresAt()).isEqualTo(NOW.plus(Duration.ofMinutes(30)));
+        assertThat(session.expiresAt()).isEqualTo(NOW.plus(Duration.ofHours(24)));
     }
 
     @Test
@@ -149,7 +141,7 @@ class LoginUseCaseTest {
         assertThat(body(unknown)).isEqualTo(body(wrongPassword));
     }
 
-    private LoginUseCase useCaseWith(Duration duration) {
+    private LoginUseCase createUseCase() {
         Map<String, String> people = Map.of("12345678Z", "person-1", "ana@example.com", "person-1");
         Map<String, String> hashes = Map.of("person-1", "hash-of-secret123");
         return new LoginUseCase(
@@ -165,8 +157,7 @@ class LoginUseCaseTest {
                 () -> "token-1",
                 sessions,
                 publisher,
-                () -> NOW,
-                duration);
+                () -> NOW);
     }
 
     private void assertNothingHappened() {

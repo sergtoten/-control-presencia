@@ -13,7 +13,7 @@ class SessionTest {
 
     @Test
     void startSetsCreationAndExpirationFromDuration() {
-        Session session = Session.start("token", "person-1", NOW, Duration.ofHours(24));
+        Session session = Session.start("token", "person-1", NOW);
 
         assertThat(session.token()).isEqualTo("token");
         assertThat(session.personId()).isEqualTo("person-1");
@@ -23,14 +23,14 @@ class SessionTest {
 
     @Test
     void isNotExpiredBeforeExpiration() {
-        Session session = Session.start("token", "person-1", NOW, Duration.ofHours(1));
+        Session session = Session.start("token", "person-1", NOW);
 
-        assertThat(session.isExpired(NOW.plus(Duration.ofMinutes(59)))).isFalse();
+        assertThat(session.isExpired(NOW.plus(Duration.ofHours(24)).minusSeconds(1))).isFalse();
     }
 
     @Test
     void isExpiredExactlyAtExpirationAndAfter() {
-        Session session = Session.start("token", "person-1", NOW, Duration.ofHours(1));
+        Session session = Session.start("token", "person-1", NOW);
 
         assertThat(session.isExpired(session.expiresAt())).isTrue();
         assertThat(session.isExpired(session.expiresAt().plusSeconds(1))).isTrue();

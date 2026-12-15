@@ -23,12 +23,10 @@ import software.ulpgc.presencia.infrastructure.adapters.system.SystemClock;
 
 import java.io.File;
 import java.sql.SQLException;
-import java.time.Duration;
 
 public class Main {
     static void main() throws SQLException {
         int port = Integer.parseInt(envOrDefault("PORT", "8083"));
-        Duration sessionDuration = Duration.ofHours(Long.parseLong(envOrDefault("SESSION_HOURS", "24")));
         String url = requiredEnv("DB_URL");
         String dbUser = requiredEnv("DB_USER");
         String dbPassword = requiredEnv("DB_PASSWORD");
@@ -42,7 +40,7 @@ public class Main {
         publisher.subscribe(new DataLakeEventListener(new File(envOrDefault("LAKE_DIR", "lake"), "login")));
 
         UseCase login = new LoginUseCase(userDirectory, credentialStore, new BCryptPasswordVerifier(),
-                new SecureRandomTokenGenerator(), sessionStore, publisher, clock, sessionDuration);
+                new SecureRandomTokenGenerator(), sessionStore, publisher, clock);
         UseCase logout = new LogoutUseCase(sessionStore, publisher, clock);
         UseCase verify = new VerifySessionUseCase(sessionStore, clock);
 

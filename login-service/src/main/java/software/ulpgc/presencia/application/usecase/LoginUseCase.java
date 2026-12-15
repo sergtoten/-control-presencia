@@ -14,7 +14,6 @@ import software.ulpgc.presencia.application.ports.system.Clock;
 import software.ulpgc.presencia.application.usecase.input.IdentifierReader;
 import software.ulpgc.presencia.application.usecase.input.PasswordReader;
 
-import java.time.Duration;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -30,10 +29,9 @@ public class LoginUseCase implements UseCase {
     private final SessionStore sessionStore;
     private final EventPublisher publisher;
     private final Clock clock;
-    private final Duration sessionDuration;
 
     public LoginUseCase(UserDirectory userDirectory, CredentialStore credentialStore, PasswordVerifier passwordVerifier,
-                        TokenGenerator tokenGenerator, SessionStore sessionStore, EventPublisher publisher, Clock clock, Duration sessionDuration) {
+                        TokenGenerator tokenGenerator, SessionStore sessionStore, EventPublisher publisher, Clock clock) {
         this.userDirectory = userDirectory;
         this.credentialStore = credentialStore;
         this.passwordVerifier = passwordVerifier;
@@ -41,7 +39,6 @@ public class LoginUseCase implements UseCase {
         this.sessionStore = sessionStore;
         this.publisher = publisher;
         this.clock = clock;
-        this.sessionDuration = sessionDuration;
     }
 
     @Override
@@ -54,7 +51,7 @@ public class LoginUseCase implements UseCase {
         boolean matches = passwordMatches(password.get(), personId);
         if (personId.isEmpty()) return invalid();
         if (!matches) return failAndRespond(personId.get());
-        Session session = Session.start(tokenGenerator.generate(), personId.get(), clock.now(), sessionDuration);
+        Session session = Session.start(tokenGenerator.generate(), personId.get(), clock.now());
         return saveAndRespond(session);
     }
 
