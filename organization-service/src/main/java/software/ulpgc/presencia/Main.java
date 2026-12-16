@@ -1,6 +1,7 @@
 package software.ulpgc.presencia;
 
 import io.javalin.Javalin;
+import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 import software.ulpgc.presencia.application.UseCase;
 import software.ulpgc.presencia.application.ports.event.EventPublisher;
@@ -21,9 +22,18 @@ import java.sql.SQLException;
 
 public class Main {
 
-    static void main() throws SQLException {
+    static void main() {
         Settings settings = Settings.fromEnvironment();
+        Javalin.create(config -> {
+            try {
+                init(config, settings);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }).start(settings.port());
+    }
 
+    private static void init(JavalinConfig config, Settings settings) throws SQLException {
         OrganizationStore organizations = Assembly.organizationStore(settings);
         MembershipStore memberships = Assembly.membershipStore(settings);
         UserDirectory directory = Assembly.userDirectory(settings);
@@ -37,14 +47,12 @@ public class Main {
         UseCase changeMemberRole = new ChangeMemberRoleUseCase(clock, memberships, events);
         UseCase removeMember = new RemoveMemberUseCase(clock, memberships, events);
 
-        Javalin.create(config -> {
-            config.routes.post("/organizations", c -> execute(c, createOrganization));
-            config.routes.get("/organizations", c -> execute(c, listMyOrganizations));
-            config.routes.get("/organizations/{organizationId}/members", c -> execute(c, listMembers));
-            config.routes.post("/organizations/{organizationId}/members", c -> execute(c, addMember));
-            config.routes.put("/organizations/{organizationId}/members/{memberId}/role", c -> execute(c, changeMemberRole));
-            config.routes.delete("/organizations/{organizationId}/members/{memberId}", c -> execute(c, removeMember));
-        }).start(settings.port());
+        config.routes.post("/organizations", c -> execute(c, createOrganization));
+        config.routes.get("/organizations", c -> execute(c, listMyOrganizations));
+        config.routes.get("/organizations/{organizationId}/members", c -> execute(c, listMembers));
+        config.routes.post("/organizations/{organizationId}/members", c -> execute(c, addMember));
+        config.routes.put("/organizations/{organizationId}/members/{memberId}/role", c -> execute(c, changeMemberRole));
+        config.routes.delete("/organizations/{organizationId}/members/{memberId}", c -> execute(c, removeMember));
     }
 
     private static void execute(Context context, UseCase operation) {

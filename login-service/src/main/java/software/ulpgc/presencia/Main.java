@@ -1,6 +1,7 @@
 package software.ulpgc.presencia;
 
 import io.javalin.Javalin;
+import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 import software.ulpgc.presencia.application.UseCase;
 import software.ulpgc.presencia.application.ports.event.EventPublisher;
@@ -23,7 +24,16 @@ public class Main {
 
     static void main() throws SQLException {
         Settings settings = Settings.fromEnvironment();
+        Javalin.create(config -> {
+            try {
+                init(config, settings);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }).start(settings.port());
+    }
 
+    private static void init(JavalinConfig config, Settings settings) throws SQLException {
         UserDirectory directory = Assembly.userDirectory(settings);
         CredentialStore credentials = Assembly.credentialStore(settings);
         SessionStore sessions = Assembly.sessionStore(settings);
@@ -35,11 +45,9 @@ public class Main {
         UseCase logout = new LogoutUseCase(sessions, events, clock);
         UseCase verify = new VerifySessionUseCase(sessions, clock);
 
-        Javalin.create(config -> {
-            config.routes.post("/login", c -> execute(c, login, new JavalinFormInput(c)));
-            config.routes.post("/logout", c -> execute(c, logout, new JavalinBearerInput(c)));
-            config.routes.get("/session", c -> verifySession(c, verify));
-        }).start(settings.port());
+        config.routes.post("/login", c -> execute(c, login, new JavalinFormInput(c)));
+        config.routes.post("/logout", c -> execute(c, logout, new JavalinBearerInput(c)));
+        config.routes.get("/session", c -> verifySession(c, verify));
     }
 
     private static void verifySession(Context context, UseCase verify) {

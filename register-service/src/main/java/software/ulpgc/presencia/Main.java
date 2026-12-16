@@ -1,6 +1,7 @@
 package software.ulpgc.presencia;
 
 import io.javalin.Javalin;
+import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 import software.ulpgc.presencia.application.UseCase;
 import software.ulpgc.presencia.application.ports.event.EventPublisher;
@@ -14,15 +15,24 @@ import java.sql.SQLException;
 
 public class Main {
 
-    static void main() throws SQLException {
+    static void main() {
         Settings settings = Settings.fromEnvironment();
+        Javalin.create(config -> {
+            try {
+                init(config, settings);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }).start(settings.port());
+    }
 
+    private static void init(JavalinConfig config, Settings settings) throws SQLException {
         UserStore users = Assembly.userStore(settings);
         EventPublisher events = Assembly.eventPublisher(settings.lakeDir());
 
         UseCase register = new RegisterUserUseCase(new BCryptPasswordHasher(), users, new SystemClock(), events);
 
-        Javalin.create(config -> config.routes.post("/register", c -> execute(c, register))).start(settings.port());
+        config.routes.post("/register", c -> execute(c, register));
     }
 
     private static void execute(Context context, UseCase operation) {
