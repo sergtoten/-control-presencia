@@ -12,6 +12,7 @@ class InMemoryMembershipStore implements MembershipStore {
 
     @Override
     public void save(Membership membership) {
+        delete(membership.personId(), membership.organizationId());
         saved.add(membership);
     }
 

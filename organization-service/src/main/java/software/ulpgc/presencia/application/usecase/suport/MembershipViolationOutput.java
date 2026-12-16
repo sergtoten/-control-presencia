@@ -1,4 +1,4 @@
-package software.ulpgc.presencia.application.usecase;
+package software.ulpgc.presencia.application.usecase.suport;
 
 import software.ulpgc.presencia.application.UseCase;
 import software.ulpgc.presencia.application.domain.exception.AdminLimitReached;
@@ -8,23 +8,28 @@ import software.ulpgc.presencia.application.domain.exception.MembershipRuleViola
 import software.ulpgc.presencia.application.domain.exception.NotAMember;
 import software.ulpgc.presencia.application.domain.exception.NotAnAdmin;
 
-import java.util.Optional;
+import software.ulpgc.presencia.application.domain.rules.MembershipRules;
+import software.ulpgc.presencia.application.model.Membership;
 
-final class MembershipViolationOutput {
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
+
+public final class MembershipViolationOutput {
 
     private MembershipViolationOutput() {
     }
 
-    static Optional<UseCase.Output> check(Runnable validation) {
+    public static Optional<UseCase.Output> check(List<Membership> memberships, Consumer<MembershipRules> validation) {
         try {
-            validation.run();
+            validation.accept(new MembershipRules(memberships));
             return Optional.empty();
         } catch (MembershipRuleViolation violation) {
             return Optional.of(of(violation));
         }
     }
 
-    static UseCase.Output of(MembershipRuleViolation violation) {
+    public static UseCase.Output of(MembershipRuleViolation violation) {
         return UseCaseOutput.error(statusOf(violation), violation.getMessage());
     }
 

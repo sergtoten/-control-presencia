@@ -1,7 +1,6 @@
 package software.ulpgc.presencia.application.usecase;
 
 import software.ulpgc.presencia.application.UseCase;
-import software.ulpgc.presencia.application.domain.rules.MembershipRules;
 import software.ulpgc.presencia.application.model.Membership;
 import software.ulpgc.presencia.application.model.Role;
 import software.ulpgc.presencia.application.model.event.MemberAdded;
@@ -13,9 +12,14 @@ import software.ulpgc.presencia.application.usecase.input.CallerIdReader;
 import software.ulpgc.presencia.application.usecase.input.DniReader;
 import software.ulpgc.presencia.application.usecase.input.OrganizationIdReader;
 import software.ulpgc.presencia.application.usecase.input.RoleReader;
+import software.ulpgc.presencia.application.usecase.suport.MembershipViolationOutput;
+import software.ulpgc.presencia.application.usecase.suport.RequiredInput;
+import software.ulpgc.presencia.application.usecase.suport.UseCaseOutput;
 
 import java.util.Optional;
 import java.util.UUID;
+
+import static software.ulpgc.presencia.application.usecase.suport.RequiredInput.field;
 
 public class AddMemberUseCase implements UseCase {
 
@@ -37,7 +41,8 @@ public class AddMemberUseCase implements UseCase {
         Optional<String> organizationId = OrganizationIdReader.from(input);
         Optional<String> dni = DniReader.from(input);
         Optional<Role> role = RoleReader.from(input);
-        Optional<Output> invalid = validate(callerId, organizationId, dni, role);
+        Optional<Output> invalid = RequiredInput.check(callerId,
+                field("organization id", organizationId), field("dni", dni), field("role", role));
         if (invalid.isPresent()) return invalid.get();
 
         Optional<String> personId = userDirectory.personIdOf(dni.get());
@@ -46,18 +51,9 @@ public class AddMemberUseCase implements UseCase {
         return validateAndSave(callerId.get(), newMember);
     }
 
-    private static Optional<Output> validate(Optional<String> callerId, Optional<String> organizationId,
-                                             Optional<String> dni, Optional<Role> role) {
-        if (callerId.isEmpty()) return Optional.of(UseCaseOutput.unauthorized());
-        if (organizationId.isEmpty()) return Optional.of(UseCaseOutput.badRequest("organization id"));
-        if (dni.isEmpty()) return Optional.of(UseCaseOutput.badRequest("dni"));
-        if (role.isEmpty()) return Optional.of(UseCaseOutput.badRequest("role"));
-        return Optional.empty();
-    }
-
     private Output validateAndSave(String callerId, Membership newMember) {
-        MembershipRules rules = new MembershipRules(membershipStore.membersOf(newMember.organizationId()));
-        Optional<Output> violation = MembershipViolationOutput.check(() -> rules.validateAdd(callerId, newMember));
+        Optional<Output> violation = MembershipViolationOutput.check(
+                membershipStore.membersOf(newMember.organizationId()), rules -> rules.validateAdd(callerId, newMember));
         if (violation.isPresent()) return violation.get();
         return saveAndRespond(callerId, newMember);
     }

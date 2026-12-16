@@ -11,6 +11,8 @@ import software.ulpgc.presencia.application.ports.persistence.OrganizationStore;
 import software.ulpgc.presencia.application.ports.system.Clock;
 import software.ulpgc.presencia.application.usecase.input.CallerIdReader;
 import software.ulpgc.presencia.application.usecase.input.OrganizationNameReader;
+import software.ulpgc.presencia.application.usecase.suport.RequiredInput;
+import software.ulpgc.presencia.application.usecase.suport.UseCaseOutput;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -32,9 +34,9 @@ public class CreateOrganizationUseCase implements UseCase {
     @Override
     public Output execute(Input input) {
         Optional<String> callerId = CallerIdReader.from(input);
-        if (callerId.isEmpty()) return UseCaseOutput.unauthorized();
         Optional<String> name = OrganizationNameReader.from(input);
-        if (name.isEmpty()) return UseCaseOutput.badRequest("name");
+        Optional<Output> invalid = RequiredInput.check(callerId, RequiredInput.field("name", name));
+        if (invalid.isPresent()) return invalid.get();
         return saveAndRespond(Organization.create(name.get(), callerId.get(), clock.now()));
     }
 

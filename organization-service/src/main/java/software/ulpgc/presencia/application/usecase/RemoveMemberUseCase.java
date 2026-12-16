@@ -1,7 +1,6 @@
 package software.ulpgc.presencia.application.usecase;
 
 import software.ulpgc.presencia.application.UseCase;
-import software.ulpgc.presencia.application.domain.rules.MembershipRules;
 import software.ulpgc.presencia.application.model.Membership;
 import software.ulpgc.presencia.application.model.event.MemberRemoved;
 import software.ulpgc.presencia.application.ports.event.EventPublisher;
@@ -10,10 +9,16 @@ import software.ulpgc.presencia.application.ports.system.Clock;
 import software.ulpgc.presencia.application.usecase.input.CallerIdReader;
 import software.ulpgc.presencia.application.usecase.input.MemberIdReader;
 import software.ulpgc.presencia.application.usecase.input.OrganizationIdReader;
+import software.ulpgc.presencia.application.usecase.suport.MembershipLookup;
+import software.ulpgc.presencia.application.usecase.suport.MembershipViolationOutput;
+import software.ulpgc.presencia.application.usecase.suport.RequiredInput;
+import software.ulpgc.presencia.application.usecase.suport.UseCaseOutput;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+
+import static software.ulpgc.presencia.application.usecase.suport.RequiredInput.field;
 
 public class RemoveMemberUseCase implements UseCase {
 
@@ -32,7 +37,8 @@ public class RemoveMemberUseCase implements UseCase {
         Optional<String> callerId = CallerIdReader.from(input);
         Optional<String> organizationId = OrganizationIdReader.from(input);
         Optional<String> memberId = MemberIdReader.from(input);
-        Optional<Output> invalid = validate(callerId, organizationId, memberId);
+        Optional<Output> invalid = RequiredInput.check(callerId,
+                field("organization id", organizationId), field("member id", memberId));
         if (invalid.isPresent()) return invalid.get();
 
         List<Membership> memberships = membershipStore.membersOf(organizationId.get());
@@ -40,17 +46,9 @@ public class RemoveMemberUseCase implements UseCase {
         return validateAndDelete(callerId.get(), memberships, member);
     }
 
-    private static Optional<Output> validate(Optional<String> callerId, Optional<String> organizationId,
-                                             Optional<String> memberId) {
-        if (callerId.isEmpty()) return Optional.of(UseCaseOutput.unauthorized());
-        if (organizationId.isEmpty()) return Optional.of(UseCaseOutput.badRequest("organization id"));
-        if (memberId.isEmpty()) return Optional.of(UseCaseOutput.badRequest("member id"));
-        return Optional.empty();
-    }
-
     private Output validateAndDelete(String callerId, List<Membership> memberships, Membership member) {
-        MembershipRules rules = new MembershipRules(memberships);
-        Optional<Output> violation = MembershipViolationOutput.check(() -> rules.validateRemove(callerId, member));
+        Optional<Output> violation = MembershipViolationOutput.check(
+                memberships, rules -> rules.validateRemove(callerId, member));
         if (violation.isPresent()) return violation.get();
         return deleteAndRespond(callerId, member);
     }
