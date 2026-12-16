@@ -40,6 +40,10 @@ public class MembershipRules {
         requireNotLastAdmin(member);
     }
 
+    public void validateList(String callerId) {
+        find(callerId).orElseThrow(NotAMember::new);
+    }
+
     private Optional<Membership> find(String personId) {
         return memberships.stream()
                 .filter(m -> m.personId().equals(personId))

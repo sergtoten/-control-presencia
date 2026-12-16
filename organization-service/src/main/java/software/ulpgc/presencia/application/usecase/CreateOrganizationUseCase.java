@@ -32,9 +32,9 @@ public class CreateOrganizationUseCase implements UseCase {
     @Override
     public Output execute(Input input) {
         Optional<String> callerId = CallerIdReader.from(input);
-        if (callerId.isEmpty()) return UseCaseOutput.error(401, "missing or malformed caller");
+        if (callerId.isEmpty()) return UseCaseOutput.unauthorized();
         Optional<String> name = OrganizationNameReader.from(input);
-        if (name.isEmpty()) return UseCaseOutput.error(400, "missing or malformed name");
+        if (name.isEmpty()) return UseCaseOutput.badRequest("name");
         return saveAndRespond(Organization.create(name.get(), callerId.get(), clock.now()));
     }
 

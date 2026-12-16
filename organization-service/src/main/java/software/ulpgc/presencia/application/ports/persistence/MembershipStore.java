@@ -11,6 +11,6 @@ public interface MembershipStore {
     Optional<Membership> find(String personId, String organizationId);
     void delete(String personId, String organizationId);
 
-    List<Membership> findByOrganization(String organizationId);
-    List<Membership> findByPerson(String personId);
+    List<Membership> membersOf(String organizationId);
+    List<Membership> membershipsOf(String personId);
 }

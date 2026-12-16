@@ -7,7 +7,6 @@ import software.ulpgc.presencia.application.model.Organization;
 import software.ulpgc.presencia.application.model.Role;
 import software.ulpgc.presencia.application.model.event.OrganizationCreated;
 import software.ulpgc.presencia.application.model.event.OrganizationEvent;
-import software.ulpgc.presencia.application.ports.persistence.MembershipStore;
 import software.ulpgc.presencia.application.ports.persistence.OrganizationStore;
 
 import java.nio.charset.StandardCharsets;
@@ -131,37 +130,6 @@ class CreateOrganizationUseCaseTest {
         @Override
         public Optional<Organization> findById(String organizationId) {
             return saved.stream().filter(o -> o.organizationId().equals(organizationId)).findFirst();
-        }
-    }
-
-    private static class InMemoryMembershipStore implements MembershipStore {
-        final List<Membership> saved = new ArrayList<>();
-
-        @Override
-        public void save(Membership membership) {
-            saved.add(membership);
-        }
-
-        @Override
-        public Optional<Membership> find(String personId, String organizationId) {
-            return saved.stream()
-                    .filter(m -> m.personId().equals(personId) && m.organizationId().equals(organizationId))
-                    .findFirst();
-        }
-
-        @Override
-        public void delete(String personId, String organizationId) {
-            saved.removeIf(m -> m.personId().equals(personId) && m.organizationId().equals(organizationId));
-        }
-
-        @Override
-        public List<Membership> findByOrganization(String organizationId) {
-            return saved.stream().filter(m -> m.organizationId().equals(organizationId)).toList();
-        }
-
-        @Override
-        public List<Membership> findByPerson(String personId) {
-            return saved.stream().filter(m -> m.personId().equals(personId)).toList();
         }
     }
 }

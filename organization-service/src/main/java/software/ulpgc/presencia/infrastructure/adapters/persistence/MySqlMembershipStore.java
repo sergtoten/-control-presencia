@@ -78,12 +78,12 @@ public class MySqlMembershipStore implements MembershipStore {
     }
 
     @Override
-    public synchronized List<Membership> findByOrganization(String organizationId) {
+    public synchronized List<Membership> membersOf(String organizationId) {
         return listOf(byOrganization, organizationId);
     }
 
     @Override
-    public synchronized List<Membership> findByPerson(String personId) {
+    public synchronized List<Membership> membershipsOf(String personId) {
         return listOf(byPerson, personId);
     }
 
