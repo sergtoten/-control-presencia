@@ -19,6 +19,10 @@ public final class RequiredInput {
 
     public static Optional<UseCase.Output> check(Optional<String> callerId, Field... fields) {
         if (callerId.isEmpty()) return Optional.of(UseCaseOutput.unauthorized());
+        return checkFields(fields);
+    }
+
+    public static Optional<UseCase.Output> checkFields(Field... fields) {
         return Arrays.stream(fields)
                 .filter(field -> field.value().isEmpty())
                 .findFirst()

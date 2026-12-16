@@ -10,6 +10,7 @@ Cada servicio es hexagonal por dentro y tiene su almacén/permisos propios. Orde
 | 2 | `login-service` | Login con DNI + contraseña; sesión (sin rol); `/session` para el `auth_request` de nginx, que valida la pertenencia a `X-Org-Id` y devuelve el rol en esa organización; logout | `login-service` |
 | 3 | `organization-service` | Organizaciones, membresías (rol por organización) e invitaciones (enlace; correo opcional) | nuevo |
 | 4 | `schedule-service` | Horarios (regla explícita por tipo), tramos, excepciones, asignación persona/grupo + periodo | nuevo |
+| 4b | `employee-service` | Ficha del empleado por organización: datos de la persona (solo lectura) + datos de empleo; permisos por rol en su dominio | nuevo |
 | 5 | `clock-service` | Fichajes como log inmutable (persona, fecha-hora, tipo, origen); valida duplicado/salida sin entrada | `game-service` (data lake) |
 | 6 | `presence-service` | Estado diario, retrasos, horas, desviación, incidencias; proyección perezosa e idempotente | `analytics-service` |
 | 7 | observer/listener en cada servicio + data lake (todo) + `analytics-service` (marts MySQL) (**obligatorio, lo pidió el profesor**) | `PresenceEvent` sellado (sesión de asistencia, sala, documento, archivo...) → log JSONL de solo añadir | `GameEvent` + data lake |

@@ -12,6 +12,7 @@ import software.ulpgc.presencia.application.ports.system.Clock;
 import software.ulpgc.presencia.application.usecase.AddMemberUseCase;
 import software.ulpgc.presencia.application.usecase.ChangeMemberRoleUseCase;
 import software.ulpgc.presencia.application.usecase.CreateOrganizationUseCase;
+import software.ulpgc.presencia.application.usecase.GetMemberRoleUseCase;
 import software.ulpgc.presencia.application.usecase.ListMembersUseCase;
 import software.ulpgc.presencia.application.usecase.ListMyOrganizationsUseCase;
 import software.ulpgc.presencia.application.usecase.RemoveMemberUseCase;
@@ -46,6 +47,7 @@ public class Main {
         UseCase addMember = new AddMemberUseCase(clock, memberships, directory, events);
         UseCase changeMemberRole = new ChangeMemberRoleUseCase(clock, memberships, events);
         UseCase removeMember = new RemoveMemberUseCase(clock, memberships, events);
+        UseCase getMemberRole = new GetMemberRoleUseCase(memberships);
 
         config.routes.post("/organizations", c -> execute(c, createOrganization));
         config.routes.get("/organizations", c -> execute(c, listMyOrganizations));
@@ -53,6 +55,7 @@ public class Main {
         config.routes.post("/organizations/{organizationId}/members", c -> execute(c, addMember));
         config.routes.put("/organizations/{organizationId}/members/{memberId}/role", c -> execute(c, changeMemberRole));
         config.routes.delete("/organizations/{organizationId}/members/{memberId}", c -> execute(c, removeMember));
+        config.routes.get("/internal/organizations/{organizationId}/members/{memberId}/role", c -> execute(c, getMemberRole));
     }
 
     private static void execute(Context context, UseCase operation) {
