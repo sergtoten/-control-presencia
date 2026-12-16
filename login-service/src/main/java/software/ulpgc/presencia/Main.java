@@ -3,6 +3,7 @@ package software.ulpgc.presencia;
 import io.javalin.Javalin;
 import io.javalin.http.Context;
 import software.ulpgc.presencia.application.UseCase;
+import software.ulpgc.presencia.application.ports.event.EventPublisher;
 import software.ulpgc.presencia.application.ports.persistence.CredentialStore;
 import software.ulpgc.presencia.application.ports.persistence.SessionStore;
 import software.ulpgc.presencia.application.ports.persistence.UserDirectory;
@@ -12,43 +13,33 @@ import software.ulpgc.presencia.application.usecase.VerifySessionUseCase;
 import software.ulpgc.presencia.infrastructure.adapters.JavalinBearerInput;
 import software.ulpgc.presencia.infrastructure.adapters.JavalinFormInput;
 import software.ulpgc.presencia.infrastructure.adapters.JavalinSessionHeaders;
-import software.ulpgc.presencia.infrastructure.adapters.event.DataLakeEventListener;
-import software.ulpgc.presencia.infrastructure.adapters.event.SimpleEventPublisher;
-import software.ulpgc.presencia.infrastructure.adapters.persistence.MySqlCredentialStore;
-import software.ulpgc.presencia.infrastructure.adapters.persistence.MySqlSessionStore;
-import software.ulpgc.presencia.infrastructure.adapters.persistence.MySqlUserDirectory;
 import software.ulpgc.presencia.infrastructure.adapters.security.BCryptPasswordVerifier;
 import software.ulpgc.presencia.infrastructure.adapters.security.SecureRandomTokenGenerator;
 import software.ulpgc.presencia.infrastructure.adapters.system.SystemClock;
 
-import java.io.File;
 import java.sql.SQLException;
 
 public class Main {
-    static void main() throws SQLException {
-        int port = Integer.parseInt(envOrDefault("PORT", "8083"));
-        String url = requiredEnv("DB_URL");
-        String dbUser = requiredEnv("DB_USER");
-        String dbPassword = requiredEnv("DB_PASSWORD");
 
-        UserDirectory userDirectory = MySqlUserDirectory.createWith(url, dbUser, dbPassword);
-        CredentialStore credentialStore = MySqlCredentialStore.createWith(url, dbUser, dbPassword);
-        SessionStore sessionStore = MySqlSessionStore.createWith(url, dbUser, dbPassword);
+    static void main() throws SQLException {
+        Settings settings = Settings.fromEnvironment();
+
+        UserDirectory directory = Assembly.userDirectory(settings);
+        CredentialStore credentials = Assembly.credentialStore(settings);
+        SessionStore sessions = Assembly.sessionStore(settings);
+        EventPublisher events = Assembly.eventPublisher(settings.lakeDir());
         SystemClock clock = new SystemClock();
 
-        SimpleEventPublisher publisher = new SimpleEventPublisher();
-        publisher.subscribe(new DataLakeEventListener(new File(envOrDefault("LAKE_DIR", "lake"), "login")));
-
-        UseCase login = new LoginUseCase(userDirectory, credentialStore, new BCryptPasswordVerifier(),
-                new SecureRandomTokenGenerator(), sessionStore, publisher, clock);
-        UseCase logout = new LogoutUseCase(sessionStore, publisher, clock);
-        UseCase verify = new VerifySessionUseCase(sessionStore, clock);
+        UseCase login = new LoginUseCase(directory, credentials, new BCryptPasswordVerifier(),
+                new SecureRandomTokenGenerator(), sessions, events, clock);
+        UseCase logout = new LogoutUseCase(sessions, events, clock);
+        UseCase verify = new VerifySessionUseCase(sessions, clock);
 
         Javalin.create(config -> {
             config.routes.post("/login", c -> execute(c, login, new JavalinFormInput(c)));
             config.routes.post("/logout", c -> execute(c, logout, new JavalinBearerInput(c)));
             config.routes.get("/session", c -> verifySession(c, verify));
-        }).start(port);
+        }).start(settings.port());
     }
 
     private static void verifySession(Context context, UseCase verify) {
@@ -62,16 +53,5 @@ public class Main {
         context.result(output.result());
         context.status(output.status());
         return output;
-    }
-
-    private static String envOrDefault(String name, String defaultValue) {
-        String value = System.getenv(name);
-        return value != null ? value : defaultValue;
-    }
-
-    private static String requiredEnv(String name) {
-        String value = System.getenv(name);
-        if (value == null || value.isBlank()) throw new IllegalStateException("Falta la variable de entorno " + name);
-        return value;
     }
 }
