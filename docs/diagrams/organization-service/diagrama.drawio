@@ -1,0 +1,190 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Pagina-1" id="d1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2146" pageHeight="1012" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b style='font-size:16px'&gt;organization-service (en curso)&lt;/b&gt;&lt;br&gt;&lt;i&gt;Borde discontinuo = pendiente o propuesta&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="2046" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Organization" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Organization&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="70" width="340" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Organization_t1" value="+ organizationId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Organization">
+          <mxGeometry y="42" width="340" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Organization_t2" value="+ name: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Organization">
+          <mxGeometry y="62" width="340" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Organization_t3" value="+ createdBy: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Organization">
+          <mxGeometry y="82" width="340" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Organization_t4" value="+ createdAt: Instant" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Organization">
+          <mxGeometry y="102" width="340" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Organization_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="Organization">
+          <mxGeometry y="122" width="340" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Organization_t5" value="+ create(name, createdBy, now): Organization" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Organization">
+          <mxGeometry y="130" width="340" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases" value="&lt;b&gt;UseCases&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="423" y="70" width="190" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t1" value="CreateOrganization" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="28" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t2" value="ListMyOrganizations" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="48" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t3" value="ListMembers" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="68" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t4" value="AddMember" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="88" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t5" value="ChangeRole" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="108" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t6" value="RemoveMember" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="128" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="OrganizationStore" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;OrganizationStore&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="95" y="300" width="190" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipStore" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;MembershipStore&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="423" y="300" width="190" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="UserDirectory" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;UserDirectory&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="676" y="300" width="355" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="UserDirectory_t1" value="+ personIdOfDni(dni: String): Optional&amp;lt;String&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UserDirectory">
+          <mxGeometry y="42" width="355" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRules" value="&lt;b&gt;MembershipRules&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1091" y="300" width="592" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRules_t1" value="- memberships: List&amp;lt;Membership&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="MembershipRules">
+          <mxGeometry y="28" width="592" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRules_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="MembershipRules">
+          <mxGeometry y="48" width="592" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRules_t2" value="+ validateAdd(callerId: String, newMember: Membership): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="MembershipRules">
+          <mxGeometry y="56" width="592" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRules_t3" value="+ validateChangeRole(callerId: String, member: Membership, newRole: Role): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="MembershipRules">
+          <mxGeometry y="76" width="592" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRules_t4" value="+ validateRemove(callerId: String, member: Membership): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="MembershipRules">
+          <mxGeometry y="96" width="592" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Membership" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Membership&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1743" y="300" width="283" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="Membership_t1" value="+ personId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Membership">
+          <mxGeometry y="42" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Membership_t2" value="+ organizationId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Membership">
+          <mxGeometry y="62" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Membership_t3" value="+ role: Role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Membership">
+          <mxGeometry y="82" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Membership_t4" value="+ joinedAt: Instant" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Membership">
+          <mxGeometry y="102" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Membership_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="Membership">
+          <mxGeometry y="122" width="283" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Membership_t5" value="+ changeRole(role: Role): Membership" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Membership">
+          <mxGeometry y="130" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Membership_t6" value="+ isAdmin(): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Membership">
+          <mxGeometry y="150" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MySqlOrganizationStore" value="&lt;b&gt;MySqlOrganizationStore&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="84" y="550" width="211" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="MySqlMembershipStore" value="&lt;b&gt;MySqlMembershipStore&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="420" y="550" width="196" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="MySqlUserDirectory" value="&lt;b&gt;MySqlUserDirectory&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="758" y="550" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRuleViolation" value="&amp;lt;&amp;lt;Sealed&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;MembershipRuleViolation&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1278" y="550" width="218" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRuleViolation_t1" value="NotAMember" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="MembershipRuleViolation">
+          <mxGeometry y="42" width="218" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRuleViolation_t2" value="NotAnAdmin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="MembershipRuleViolation">
+          <mxGeometry y="62" width="218" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRuleViolation_t3" value="AlreadyMember" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="MembershipRuleViolation">
+          <mxGeometry y="82" width="218" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRuleViolation_t4" value="AdminLimitReached" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="MembershipRuleViolation">
+          <mxGeometry y="102" width="218" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipRuleViolation_t5" value="LastAdmin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="MembershipRuleViolation">
+          <mxGeometry y="122" width="218" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Role" value="&amp;lt;&amp;lt;Enum&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Role&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1789" y="550" width="190" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="Role_t1" value="ADMIN" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Role">
+          <mxGeometry y="42" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Role_t2" value="MANAGER" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Role">
+          <mxGeometry y="62" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Role_t3" value="EMPLOYEE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Role">
+          <mxGeometry y="82" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Role_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="Role">
+          <mxGeometry y="102" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Role_t4" value="+ isAdmin(): Boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Role">
+          <mxGeometry y="110" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="MembershipRules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="OrganizationStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="MembershipStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="UserDirectory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="OrganizationStore" target="Organization">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="MembershipRules" target="Membership">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="lanza" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="MembershipRules" target="MembershipRuleViolation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Membership" target="Role">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="MySqlOrganizationStore" target="OrganizationStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="MySqlMembershipStore" target="MembershipStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="MySqlUserDirectory" target="UserDirectory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="Hecho (confirmado el 16 dic 2026): Organization, Membership, Role, MembershipRules y las excepciones. El resto es propuesta con nombres por confirmar.&lt;br&gt;Reglas: llamante miembro, luego ADMIN, luego objetivo y regla; máximo 2 ADMIN, mínimo 1; ADMIN a ADMIN es válido sin efecto.&lt;br&gt;Mapeo previsto: NotAnAdmin 403 · NotAMember 404 (403 si es el llamante) · AlreadyMember, AdminLimitReached y LastAdmin 409.&lt;br&gt;Faltan además: lectores (nombre, id de organización, rol, DNI), eventos OrganizationCreated / MemberAdded / MemberRoleChanged / MemberRemoved con lake, y Main." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="772" width="2046" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

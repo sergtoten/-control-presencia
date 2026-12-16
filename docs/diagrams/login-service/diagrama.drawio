@@ -1,0 +1,262 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Pagina-1" id="d1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2692" pageHeight="1034" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b style='font-size:16px'&gt;login-service (parcial)&lt;/b&gt;&lt;br&gt;&lt;i&gt;Borde discontinuo = pendiente o propuesta&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="2592" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="JavalinFormInput" value="&lt;b&gt;JavalinFormInput&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="568" y="70" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="JavalinBearerInput" value="&lt;b&gt;JavalinBearerInput&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="70" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="JavalinSessionHeaders" value="&lt;b&gt;JavalinSessionHeaders&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1394" y="70" width="204" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="JavalinSessionHeaders_t1" value="+ X-Person-Id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="JavalinSessionHeaders">
+          <mxGeometry y="28" width="204" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="JavalinSessionHeaders_t2" value="+ X-Role (pendiente)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="JavalinSessionHeaders">
+          <mxGeometry y="48" width="204" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCase" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;UseCase&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="88" y="218" width="247" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCase_t1" value="+ execute(input: Input): Output" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCase">
+          <mxGeometry y="42" width="247" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUseCase" value="&lt;b&gt;LoginUseCase&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="521" y="218" width="283" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUseCase_t1" value="- userDirectory: UserDirectory" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginUseCase">
+          <mxGeometry y="28" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUseCase_t2" value="- credentialStore: CredentialStore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginUseCase">
+          <mxGeometry y="48" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUseCase_t3" value="- passwordVerifier: PasswordVerifier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginUseCase">
+          <mxGeometry y="68" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUseCase_t4" value="- tokenGenerator: TokenGenerator" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginUseCase">
+          <mxGeometry y="88" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUseCase_t5" value="- sessionStore: SessionStore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginUseCase">
+          <mxGeometry y="108" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUseCase_t6" value="- publisher: EventPublisher" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginUseCase">
+          <mxGeometry y="128" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUseCase_t7" value="- clock: Clock" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginUseCase">
+          <mxGeometry y="148" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUseCase_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="LoginUseCase">
+          <mxGeometry y="168" width="283" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUseCase_t8" value="+ execute(input: Input): Output" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginUseCase">
+          <mxGeometry y="176" width="283" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LogoutUseCase" value="&lt;b&gt;LogoutUseCase&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="990" y="218" width="247" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="LogoutUseCase_t1" value="- sessionStore: SessionStore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LogoutUseCase">
+          <mxGeometry y="28" width="247" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LogoutUseCase_t2" value="- publisher: EventPublisher" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LogoutUseCase">
+          <mxGeometry y="48" width="247" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LogoutUseCase_t3" value="- clock: Clock" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LogoutUseCase">
+          <mxGeometry y="68" width="247" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LogoutUseCase_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="LogoutUseCase">
+          <mxGeometry y="88" width="247" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="LogoutUseCase_t4" value="+ execute(input: Input): Output" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LogoutUseCase">
+          <mxGeometry y="96" width="247" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="VerifySessionUseCase" value="&lt;b&gt;VerifySessionUseCase&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1366" y="218" width="261" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="VerifySessionUseCase_t1" value="- sessionStore: SessionStore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="VerifySessionUseCase">
+          <mxGeometry y="28" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="VerifySessionUseCase_t2" value="- clock: Clock" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="VerifySessionUseCase">
+          <mxGeometry y="48" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="VerifySessionUseCase_t3" value="- membershipDirectory (pendiente)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="VerifySessionUseCase">
+          <mxGeometry y="68" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="VerifySessionUseCase_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="VerifySessionUseCase">
+          <mxGeometry y="88" width="261" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="VerifySessionUseCase_t4" value="+ execute(input: Input): Output" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="VerifySessionUseCase">
+          <mxGeometry y="96" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginEvent" value="&amp;lt;&amp;lt;Sealed&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;LoginEvent&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1748" y="218" width="190" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginEvent_t1" value="LoggedIn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginEvent">
+          <mxGeometry y="42" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginEvent_t2" value="LoginFailed" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginEvent">
+          <mxGeometry y="62" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginEvent_t3" value="LoggedOut" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="LoginEvent">
+          <mxGeometry y="82" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Session" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Session&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="2181" y="218" width="268" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Session_t1" value="+ token: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Session">
+          <mxGeometry y="42" width="268" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Session_t2" value="+ personId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Session">
+          <mxGeometry y="62" width="268" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Session_t3" value="+ createdAt: Instant" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Session">
+          <mxGeometry y="82" width="268" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Session_t4" value="+ expiresAt: Instant" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Session">
+          <mxGeometry y="102" width="268" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Session_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="Session">
+          <mxGeometry y="122" width="268" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Session_t5" value="+ isExpired(now: Instant): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Session">
+          <mxGeometry y="130" width="268" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UserDirectory" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;UserDirectory&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="494" width="384" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="UserDirectory_t1" value="+ personIdOf(identifier: String): Optional&amp;lt;String&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UserDirectory">
+          <mxGeometry y="42" width="384" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="CredentialStore" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;CredentialStore&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="464" y="494" width="398" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="CredentialStore_t1" value="+ passwordHashOf(personId: String): Optional&amp;lt;String&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="CredentialStore">
+          <mxGeometry y="42" width="398" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="PasswordVerifier" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;PasswordVerifier&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="922" y="494" width="384" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="PasswordVerifier_t1" value="+ matches(password: String, hash: String): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="PasswordVerifier">
+          <mxGeometry y="42" width="384" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="TokenGenerator" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;TokenGenerator&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1401" y="494" width="190" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="TokenGenerator_t1" value="+ generate(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="TokenGenerator">
+          <mxGeometry y="42" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="SessionStore" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;SessionStore&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1687" y="494" width="312" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="SessionStore_t1" value="+ save(session: Session): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="SessionStore">
+          <mxGeometry y="42" width="312" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="SessionStore_t2" value="+ find(token: String): Optional&amp;lt;Session&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="SessionStore">
+          <mxGeometry y="62" width="312" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="SessionStore_t3" value="+ delete(token: String): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="SessionStore">
+          <mxGeometry y="82" width="312" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipDirectory" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;MembershipDirectory&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="2059" y="494" width="513" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="MembershipDirectory_t1" value="+ roleOf(personId: String, organizationId: String): Optional&amp;lt;String&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="MembershipDirectory">
+          <mxGeometry y="42" width="513" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MySqlUserDirectory" value="&lt;b&gt;MySqlUserDirectory&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="117" y="676" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="MySqlCredentialStore" value="&lt;b&gt;MySqlCredentialStore&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="565" y="676" width="196" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="BCryptPasswordVerifier" value="&lt;b&gt;BCryptPasswordVerifier&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="676" width="211" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="SecureRandomTokenGenerator" value="&lt;b&gt;SecureRandomTokenGenerator&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1376" y="676" width="240" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="MySqlSessionStore" value="&lt;b&gt;MySqlSessionStore&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1748" y="676" width="190" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="MySqlMembershipDirectory" value="&lt;b&gt;MySqlMembershipDirectory&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="2203" y="676" width="225" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="Input" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="JavalinFormInput" target="LoginUseCase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Input" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="JavalinBearerInput" target="LogoutUseCase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Input" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="JavalinBearerInput" target="VerifySessionUseCase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Output" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="JavalinSessionHeaders" target="VerifySessionUseCase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="LoginUseCase" target="UseCase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="LoginUseCase" target="UserDirectory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="LoginUseCase" target="CredentialStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="LoginUseCase" target="PasswordVerifier">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="LoginUseCase" target="TokenGenerator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="LoginUseCase" target="SessionStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="LogoutUseCase" target="SessionStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="VerifySessionUseCase" target="SessionStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="VerifySessionUseCase" target="MembershipDirectory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="LoginUseCase" target="LoginEvent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="LogoutUseCase" target="LoginEvent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="SessionStore" target="Session">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="MySqlUserDirectory" target="UserDirectory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="MySqlCredentialStore" target="CredentialStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="BCryptPasswordVerifier" target="PasswordVerifier">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="SecureRandomTokenGenerator" target="TokenGenerator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="MySqlSessionStore" target="SessionStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="MySqlMembershipDirectory" target="MembershipDirectory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="Cada adaptador implementa (flecha discontinua con triángulo hueco) el puerto de su columna.&lt;br&gt;Los tres casos de uso usan Clock y EventPublisher (SystemClock, SimpleEventPublisher y DataLakeEventListener, igual que en register-service). Lake: &amp;lt;LAKE_DIR&amp;gt;/login/.&lt;br&gt;Rutas: POST /login, POST /logout, GET /session. LoginFailed solo para personas conocidas; nunca se guarda contraseña, token ni hash.&lt;br&gt;Falta (se hará con organization-service): MembershipDirectory y la cabecera X-Role en /session." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="794" width="2592" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

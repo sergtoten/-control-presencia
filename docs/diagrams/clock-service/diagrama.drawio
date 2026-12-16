@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Pagina-1" id="d1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1367" pageHeight="942" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b style='font-size:16px'&gt;clock-service (propuesta, sin código)&lt;/b&gt;&lt;br&gt;&lt;i&gt;Borde discontinuo = pendiente o propuesta&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="1267" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases" value="&lt;b&gt;UseCases&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="513" y="70" width="190" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t1" value="ClockIn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="28" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t2" value="ClockOut" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="48" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t3" value="CurrentStatus" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="68" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t4" value="ListClockEvents" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="88" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UseCases_t5" value="CorrectClockEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="108" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEventStore" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ClockEventStore&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="20" y="278" width="398" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEventStore_t1" value="+ append(event: ClockEvent): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockEventStore">
+          <mxGeometry y="42" width="398" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEventStore_t2" value="+ findByPerson(personId, from, to): List&amp;lt;ClockEvent&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockEventStore">
+          <mxGeometry y="62" width="398" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockRules" value="&lt;b&gt;ClockRules&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="478" y="278" width="261" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockRules_t1" value="+ validateIn(history, now): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockRules">
+          <mxGeometry y="28" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockRules_t2" value="+ validateOut(history, now): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockRules">
+          <mxGeometry y="48" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="AssignmentDirectory" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;AssignmentDirectory&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="799" y="278" width="448" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="AssignmentDirectory_t1" value="+ hasScheduleOn(personId: String, date: LocalDate): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="AssignmentDirectory">
+          <mxGeometry y="42" width="448" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="MySqlClockEventStore" value="&lt;b&gt;MySqlClockEventStore&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="121" y="440" width="196" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEvent" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ClockEvent&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="478" y="440" width="261" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEvent_t1" value="+ eventId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockEvent">
+          <mxGeometry y="42" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEvent_t2" value="+ organizationId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockEvent">
+          <mxGeometry y="62" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEvent_t3" value="+ personId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockEvent">
+          <mxGeometry y="82" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEvent_t4" value="+ occurredAt: Instant" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockEvent">
+          <mxGeometry y="102" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEvent_t5" value="+ type: ENTRY | EXIT | CORRECTION" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockEvent">
+          <mxGeometry y="122" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEvent_t6" value="+ origin: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockEvent">
+          <mxGeometry y="142" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ClockEvent_t7" value="+ corrects: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockEvent">
+          <mxGeometry y="162" width="261" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="HttpAssignmentDirectory" value="&lt;b&gt;HttpAssignmentDirectory&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="914" y="440" width="218" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="ClockEventStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="ClockRules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="AssignmentDirectory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="ClockRules" target="ClockEvent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="MySqlClockEventStore" target="ClockEventStore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="HttpAssignmentDirectory" target="AssignmentDirectory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="Log inmutable: solo se añaden fichajes; una corrección es un evento nuevo que referencia al anterior (corrects).&lt;br&gt;Valida persona inexistente, duplicado, salida sin entrada y horario no asignado. HttpAssignmentDirectory llama a schedule-service.&lt;br&gt;Usa Clock (para probar retrasos y salidas tempranas) y EventPublisher." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="702" width="1267" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,47 @@
+# 01 · Estado del proyecto control-presencia
+
+Última actualización: 16 dic 2026 (`register-service` hecho; `login-service` parcialmente hecho (falta membresías); `organization-service` en curso: modelo, excepciones y las tres reglas de `MembershipRules` listos) · Entrega: **12 ene 2027** (dicho por el usuario; el PDF no la indica).
+
+> Regla: solo se pasa algo a "Hecho" cuando el usuario lo confirma explícitamente. Lo que se ve en el código pero no está confirmado va en "Detectado".
+
+## Hecho (confirmado por el usuario)
+- **`register-service` (confirmado por el usuario, 14 dic 2026):** `RegisterUserUseCase`, lectores `DniReader`/`EmailReader`/`NameReader`/`PasswordReader` (`usecase/input`), `MySqlUserStore` (INSERT en transacción, 409 por clave duplicada), `Main` con Javalin (`POST /register`, formulario), BCrypt coste 12. 32 tests pasan. Verificado de extremo a extremo con contenedor y MySQL real: 201, 409 (DNI y email repetidos) y 400. Con limitaciones conocidas (ver abajo). Pendiente aparte: puerto `EventPublisher` para el lake, nginx, contrato en el README.
+
+- **Observer + data lake en `register-service` (confirmado por el usuario, 14 dic 2026):** `UserRegistered`/`RegisterEvent` (`model/event`), puertos `EventPublisher`/`EventListener`, `SimpleEventPublisher`, `DataLakeEventListener` (JSONL por día en `<LAKE_DIR>/register/`), volumen `datalake-data` en el compose. 42 tests pasan. Verificado con contenedor: un registro correcto escribe una línea con `eventId`, `occurredAt`, `source`, `type` y `personId`; un 409 no escribe nada. Límite: si falla la escritura del lake solo se registra en el log (el evento puede perderse).
+
+- **`MembershipRules` de `organization-service` (confirmado por el usuario, 16 dic 2026):** `validateAdd(callerId, newMember)`, `validateChangeRole(callerId, member, newRole)` y `validateRemove(callerId, member)`, con orden llamante miembro → ADMIN → objetivo → reglas (máx. 2 `ADMIN`, mín. 1). 25 tests pasan. Decidido: `ADMIN`→`ADMIN` es válido sin efecto; un no admin no puede salirse él solo (límite a documentar). Límite menor: el rol del objetivo se toma del `Membership` recibido, no de la lista.
+
+## Parcialmente hecho (confirmado por el usuario)
+- **`login-service` (confirmado como parcial por el usuario, 14 dic 2026):** `LoginUseCase` (identifier DNI/email + password; hash falso para igualar tiempos), `LogoutUseCase`, `VerifySessionUseCase` (`GET /session` → `X-Person-Id`), puertos `UserDirectory` (identifier → personId) y `CredentialStore` (personId → hash), `SessionStore` con el token guardado como SHA-256, eventos `LoggedIn`/`LoginFailed` (solo personas conocidas)/`LoggedOut`, `SimpleEventPublisher` + `DataLakeEventListener` (`<LAKE_DIR>/login/`), `Main` con Javalin (`POST /login`, `POST /logout`, `GET /session`). 44 tests pasan. Verificado por mí con contenedores y MySQL real: login por DNI y por email (200), contraseña mala e identifier inexistente (mismo 401), 400, sesión válida (cabecera `X-Person-Id`), logout y sesión inválida tras él, eventos en el lake sin secretos, BD con el hash del token. Sin `/session` con `X-Org-Id` (falta `organization-service`) ni nginx. Dejó en la BD de desarrollo la persona de prueba `11111111H` y varias sesiones.
+  - **Falta (se hará con `organization-service`):** comprobar la pertenencia a `X-Org-Id` con un puerto `MembershipDirectory` y devolver el rol en `X-Role` desde `/session`. Hasta entonces no se marca como hecho.
+
+## Detectado en el código, pendiente de tu confirmación
+- **Esquema `auth` en MySQL + compose** (`users`, `credentials`, `sessions`, `organizations`, `memberships`; usuarios de BD `register`, `login`, `organization` con permisos mínimos): levantado y comprobado por mí (13 dic 2026); `register` lo usa correctamente. Pendiente de que lo confirmes como hecho.
+- **Límite conocido de `register-service`** (pendiente de preguntar al profesor): `MySqlUserStore` usa una sola conexión JDBC (como en chess); si MySQL se reinicia hay que reiniciar el servicio. Alternativa descartada por ahora: pool HikariCP (`com.zaxxer:HikariCP`).
+- Se mantiene `ANALYTICS_DB_PASSWORD` y el resto de decisiones de `03`.
+- Revisado `chess-software` (solo lectura): `register-service`, `login-service` y `analytics-service` existen y son reutilizables (detalle en `05`).
+
+- **`organization-service` (en curso; reglas de membresía hechas, ver "Hecho"):** modelo escrito por el usuario (`Organization`, `Membership` con `joinedAt`, `Role`), `Clock`/`SystemClock`/`UseCase`; excepciones de dominio `MembershipRuleViolation` (sellada) con `NotAMember`, `NotAnAdmin`, `AlreadyMember`, `AdminLimitReached`, `LastAdmin` (escritas por Claude), en `domain.exception` (sealed + final). Dependencias JUnit/AssertJ en el `pom.xml`. Compila. Falta: puertos (`OrganizationStore`, `MembershipStore`, `UserDirectory`), casos de uso (crear organización con membresía ADMIN, listar mis organizaciones, listar/añadir/cambiar rol/quitar miembros) con mapeo de `MembershipRuleViolation` a 403/404/409, lectores (`OrganizationNameReader`, `OrganizationIdReader`, `RoleReader`, DNI), eventos y lake, adaptadores MySQL, `Main`. Renombrar `created_at` a `joined_at` en `01-schema.sql` (lo hace el usuario) y recrear el volumen de MySQL (`docker compose down -v`). Quitar `import java.util.UUID` sin usar en `Membership.java` si sigue. Decidido: alta de miembros por DNI (`UserDirectory`), máx. 2 `ADMIN`, mín. 1, sin borrar organizaciones, eventos `OrganizationCreated`/`MemberAdded`/`MemberRoleChanged`/`MemberRemoved`. `02-users.sh`: añadidos `DELETE` en `memberships` y `SELECT (id, dni)` en `users` para `organization`.
+- **Diagramas (16 dic 2026):** en formato `.drawio` (estilo UML), generados por Claude con un script: `docs/<servicio>/diagrama.drawio` para `register`, `login`, `organization` (lo pendiente con borde discontinuo) y, como **propuesta sin código**, `schedule`, `clock`, `presence` y `analytics`; más `docs/diagrama-general.drawio`. Hechos leyendo el código, sin abrirlos en draw.io. Los nombres y firmas de los servicios futuros los inventó Claude y hay que revisarlos. Se sustituyeron los `.md` con Mermaid.
+- **`login-service`, sesión fija de 24 h (15 dic 2026):** `Session.DURATION`; quitados `sessionDuration` de `LoginUseCase` y `SESSION_HOURS` de `Main` (lo hizo Claude para que compilara); tests ajustados (se eliminó `sessionExpiresAfterTheConfiguredDuration`). 43 tests pasan.
+
+## Contexto
+- Proyecto extraordinario individual de IS2 (ULPGC), no kata. Enunciado en `02-enunciado.md`.
+- En `AssistApp` hay trabajos anteriores (`myProject/assistProject` con módulos `employee-*`, `building-*`, `tracking-service`, `register-store`; `portero`; `register`) que son **kata/entregas anteriores**. Pueden servir de referencia para la estructura, pero no se asume que se reutilicen: decidirlo explícitamente.
+- Del proyecto chess-software se arrastran las reglas de trabajo (ver `03`) y el estilo de arquitectura hexagonal.
+
+## Pendiente
+0. **Siguiente paso (mañana, 15 dic 2026): empezar `organization-service`** (organizaciones, membresías con rol). `login-service` está parcialmente hecho (login básico, logout, `/session` con `X-Person-Id`, observer y lake); le falta `/session` con `X-Org-Id`: puerto `MembershipDirectory` (solo lectura, `roleOf(personId, organizationId)`) y cabecera `X-Role`. **Multi-organización por fases** (ver `03`): fase 1 organización + membresías con rol; fase 2 invitaciones por enlace; fase 3 envío por correo. **Preguntar al profesor:** cómo se registra un admin y los eventos del observer. Después: `login-service` con sesión y rol (login con DNI o email). Orden completo de servicios en `04`. Plazo: ~1 mes, ir poco a poco, un servicio cada vez.
+1. **Observer + data lake + marts: obligatorio** (lo pidió el profesor en clase, no está en el enunciado). Decidido: `analytics-service` aparte construye los marts; el lake lo registra todo (confirmar con el profesor). `ANALYTICS_DB_PASSWORD` se mantiene.
+1. **Decisiones de arranque** (ver "Abiertas" en `03`): persistencia de horarios y fichajes, frontends (tecnología), versión de JDK, eventos exactos del observer (confirmar con el profesor). La estructura ya está decidida: microservicios.
+2. **Repositorio:** crear `control-presencia` público en GitHub, `.gitignore` Java + IntelliJ, `docs/` y `CLAUDE.md` fuera de git (`.git/info/exclude`).
+3. **Modelo mínimo de dominio:** persona, contrato/asignación, horario, tramo horario, turno, guardia, fichaje, incidencia.
+4. **Tipos de horario** con reglas explícitas (corrido, partido, turno/guardia) y ejemplos concretos de cada uno.
+5. **Casos de uso:** fichar entrada, fichar salida, consultar estado actual, consultar registros por persona/periodo, definir horario, asignar horario, calcular cumplimiento (horas trabajadas, retrasos, desviación), registrar incidencia.
+6. **Contrato HTTP** (rutas, JSON, errores) documentado.
+7. **Persistencia** de fichajes trazable y auditable (solo se añade; modificaciones registradas).
+8. **Tres frontends/módulos:** fichaje, consulta, administración de horarios.
+9. **Errores:** persona inexistente, fichaje duplicado/incoherente, salida sin entrada, horario no asignado, fecha fuera de periodo, datos incompletos.
+10. **Datos iniciales:** tres horarios de ejemplo (oficina, restaurante, hospital) y personas de prueba ficticias.
+11. **Idea propia** ajustada al dominio (a elegir).
+12. **README completo** con capturas obligatorias, verificación y límites; prueba desde un clon limpio.
