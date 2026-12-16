@@ -21,13 +21,11 @@ public class MySqlCredentialStore implements CredentialStore {
 
     @Override
     public synchronized Optional<String> passwordHashOf(String personId) {
-        try {
+        return Sql.query(() -> {
             byPersonId.setString(1, personId);
             try (ResultSet resultSet = byPersonId.executeQuery()) {
                 return !resultSet.next() ? Optional.empty() : Optional.of(resultSet.getString(1));
             }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        });
     }
 }

@@ -21,15 +21,13 @@ public class MySqlUserDirectory implements UserDirectory {
 
     @Override
     public synchronized Optional<String> personIdOf(String identifier) {
-        try {
+        return Sql.query(() -> {
             byIdentifier.setString(1, identifier);
             byIdentifier.setString(2, identifier);
             try (ResultSet resultSet = byIdentifier.executeQuery()) {
                 if (!resultSet.next()) return Optional.empty();
                 return Optional.of(resultSet.getString(1));
             }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        });
     }
 }

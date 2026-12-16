@@ -1,0 +1,10 @@
+package software.ulpgc.presencia.application.model.event;
+
+import java.time.Instant;
+
+public sealed interface OrganizationEvent permits OrganizationCreated, MemberAdded, MemberRoleChanged, MemberRemoved{
+    String eventId();
+    Instant occurredAt();
+    String personId();
+    String organizationId();
+}

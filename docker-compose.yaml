@@ -58,6 +58,21 @@ services:
       mysql-db:
         condition: service_healthy
 
+  organization-service:
+    build: ./organization-service
+    environment:
+      DB_URL: jdbc:mysql://mysql-db:3306/${MYSQL_DATABASE}
+      DB_USER: organization
+      DB_PASSWORD: ${ORGANIZATION_DB_PASSWORD:?falta ORGANIZATION_DB_PASSWORD en .env}
+      LOG_DIR: /logs
+      LAKE_DIR: /datalake
+    volumes:
+      - "./logs:/logs"
+      - datalake-data:/datalake
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+
 volumes:
   mysql_data:
   datalake-data:

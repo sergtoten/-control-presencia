@@ -32,32 +32,22 @@ public class MySqlSessionStore implements SessionStore {
 
     @Override
     public synchronized void save(Session session) {
-        try {
-            insertSession(session);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        Sql.execute(() -> insertSession(session));
     }
 
     @Override
     public synchronized Optional<Session> find(String token) {
-        try {
+        return Sql.query(() -> {
             find.setString(1, hash(token));
             try (ResultSet resultSet = find.executeQuery()) {
                 return !resultSet.next() ? Optional.empty() : Optional.of(toSession(token, resultSet));
             }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        });
     }
 
     @Override
     public synchronized void delete(String token) {
-        try {
-            deleteSession(token);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        Sql.execute(() -> deleteSession(token));
     }
 
     private Session toSession(String token, ResultSet resultSet) throws SQLException {
