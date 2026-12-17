@@ -110,7 +110,7 @@
           <mxGeometry y="48" width="300" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="Schedule" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Schedule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="20" y="640" width="320" height="162" as="geometry"/>
+          <mxGeometry x="20" y="640" width="320" height="182" as="geometry"/>
         </mxCell>
         <mxCell id="Schedule_t1" value="+ scheduleId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
           <mxGeometry y="42" width="320" height="20" as="geometry"/>
@@ -127,8 +127,11 @@
         <mxCell id="Schedule_t5" value="+ slots: List&amp;lt;TimeSlot&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
           <mxGeometry y="122" width="320" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="Schedule_t6" value="+ create(name, organizationId, type, slots)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
+        <mxCell id="Schedule_t6" value="+ days: Set&amp;lt;DayOfWeek&amp;gt;  (vacío en turnos y guardias)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
           <mxGeometry y="142" width="320" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Schedule_t7" value="+ create(name, organizationId, type, slots, days)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
+          <mxGeometry y="162" width="320" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="TimeSlot" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;TimeSlot&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="380" y="640" width="300" height="102" as="geometry"/>

@@ -46,6 +46,7 @@ CREATE TABLE schedules (
     name            VARCHAR(100)    NOT NULL,
     type            VARCHAR(20)     NOT NULL,
     slots           JSON            NOT NULL,
+    days            JSON            NOT NULL,
     created_by      CHAR(36)        NOT NULL,
     created_at      TIMESTAMP       NOT NULL,
     UNIQUE KEY uq_schedules_organization_name (organization_id, name),
