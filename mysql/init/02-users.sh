@@ -17,4 +17,9 @@ GRANT SELECT, INSERT ON ${MYSQL_DATABASE}.organizations       TO 'organization'@
 GRANT SELECT, INSERT, DELETE ON ${MYSQL_DATABASE}.memberships TO 'organization'@'%';
 GRANT UPDATE (role) ON ${MYSQL_DATABASE}.memberships TO 'organization'@'%';
 GRANT SELECT (id, dni) ON ${MYSQL_DATABASE}.users TO 'organization'@'%';
+
+CREATE USER 'schedule'@'%' IDENTIFIED BY '${SCHEDULE_DB_PASSWORD}';
+GRANT SELECT, INSERT ON ${MYSQL_DATABASE}.schedules TO 'schedule'@'%';
+GRANT SELECT, INSERT, DELETE ON ${MYSQL_DATABASE}.schedule_assignments TO 'schedule'@'%';
+GRANT SELECT, INSERT, DELETE ON ${MYSQL_DATABASE}.schedule_exceptions TO 'schedule'@'%';
 SQL
