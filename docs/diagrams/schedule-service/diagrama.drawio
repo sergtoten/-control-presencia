@@ -1,161 +1,326 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Pagina-1" id="d1">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2088" pageHeight="1064" math="0" shadow="0">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1300" math="0" shadow="0">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="title" value="&lt;b style='font-size:16px'&gt;schedule-service (propuesta, sin código)&lt;/b&gt;&lt;br&gt;&lt;i&gt;Borde discontinuo = pendiente o propuesta&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="20" y="15" width="1988" height="40" as="geometry" />
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b style='font-size:16px'&gt;schedule-service&lt;/b&gt;&lt;br&gt;&lt;i&gt;Borde continuo = escrito en el código (modelo, eventos, Clock) · Borde discontinuo = pendiente o propuesta&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="1700" height="40" as="geometry"/>
         </mxCell>
         <mxCell id="UseCases" value="&lt;b&gt;UseCases&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="370" y="70" width="190" height="88" as="geometry" />
+          <mxGeometry x="560" y="70" width="300" height="108" as="geometry"/>
         </mxCell>
-        <mxCell id="UseCases_t1" value="DefineSchedule" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
-          <mxGeometry y="28" width="190" height="20" as="geometry" />
+        <mxCell id="UseCases_t1" value="DefineSchedule (solo ADMIN)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="28" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="UseCases_t2" value="AssignSchedule" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
-          <mxGeometry y="48" width="190" height="20" as="geometry" />
+        <mxCell id="UseCases_t2" value="AssignSchedule (en lote, solo ADMIN)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="48" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="UseCases_t3" value="ExpectedIntervals" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
-          <mxGeometry y="68" width="190" height="20" as="geometry" />
+        <mxCell id="UseCases_t3" value="AddException (solo ADMIN)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="68" width="300" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="UseCases_t4" value="ExpectedSlots(personId, date)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="UseCases">
+          <mxGeometry y="88" width="300" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="Ports" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Puertos&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="20" y="238" width="190" height="102" as="geometry" />
+          <mxGeometry x="20" y="260" width="290" height="142" as="geometry"/>
         </mxCell>
         <mxCell id="Ports_t1" value="ScheduleStore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Ports">
-          <mxGeometry y="42" width="190" height="20" as="geometry" />
+          <mxGeometry y="42" width="290" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="Ports_t2" value="AssignmentStore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Ports">
-          <mxGeometry y="62" width="190" height="20" as="geometry" />
+          <mxGeometry y="62" width="290" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="Ports_t3" value="ExceptionStore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Ports">
-          <mxGeometry y="82" width="190" height="20" as="geometry" />
+          <mxGeometry y="82" width="290" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ScheduleResolver" value="&lt;b&gt;ScheduleResolver&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="270" y="238" width="391" height="48" as="geometry" />
+        <mxCell id="Ports_t4" value="MembershipDirectory (rol por HTTP)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Ports">
+          <mxGeometry y="102" width="290" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ScheduleResolver_t1" value="+ expectedIntervals(personId, date): List&amp;lt;Interval&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ScheduleResolver">
-          <mxGeometry y="28" width="391" height="20" as="geometry" />
+        <mxCell id="Ports_t5" value="EventPublisher / EventListener" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Ports">
+          <mxGeometry y="122" width="290" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ScheduleRule" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ScheduleRule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="977" y="238" width="355" height="62" as="geometry" />
+        <mxCell id="Resolver" value="&lt;b&gt;ScheduleResolver&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="360" y="260" width="400" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="ScheduleRule_t1" value="+ intervalsOn(date: LocalDate): List&amp;lt;Interval&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ScheduleRule">
-          <mxGeometry y="42" width="355" height="20" as="geometry" />
+        <mxCell id="Resolver_t1" value="+ expectedSlots(personId, date): List&amp;lt;TimeSlot&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Resolver">
+          <mxGeometry y="28" width="400" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="Adapters" value="&lt;b&gt;Adaptadores MySQL&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="20" y="420" width="190" height="88" as="geometry" />
+        <mxCell id="Resolver_t2" value="1º excepción personal, 2º de organización, 3º regla" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Resolver">
+          <mxGeometry y="48" width="400" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Rule" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ScheduleRule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="830" y="260" width="420" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="Rule_t1" value="+ slotsOn(date, schedule, assignment): List&amp;lt;TimeSlot&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Rule">
+          <mxGeometry y="42" width="420" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Continuous" value="&lt;b&gt;ContinuousRule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="830" y="420" width="200" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="Continuous_t1" value="corrido: un tramo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Continuous">
+          <mxGeometry y="28" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Split" value="&lt;b&gt;SplitRule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="420" width="200" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="Split_t1" value="partido: varios tramos" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Split">
+          <mxGeometry y="28" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Shift" value="&lt;b&gt;ShiftRule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="420" width="230" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="Shift_t1" value="turnos: tramo por shiftName" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Shift">
+          <mxGeometry y="28" width="230" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="OnCall" value="&lt;b&gt;OnCallRule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="420" width="200" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="OnCall_t1" value="guardia: tramo de 24 h" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="OnCall">
+          <mxGeometry y="28" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Adapters" value="&lt;b&gt;Adaptadores&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="20" y="430" width="290" height="148" as="geometry"/>
         </mxCell>
         <mxCell id="Adapters_t1" value="MySqlScheduleStore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Adapters">
-          <mxGeometry y="28" width="190" height="20" as="geometry" />
+          <mxGeometry y="28" width="290" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="Adapters_t2" value="MySqlAssignmentStore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Adapters">
-          <mxGeometry y="48" width="190" height="20" as="geometry" />
+          <mxGeometry y="48" width="290" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="Adapters_t3" value="MySqlExceptionStore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Adapters">
-          <mxGeometry y="68" width="190" height="20" as="geometry" />
+          <mxGeometry y="68" width="290" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="Schedule" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Schedule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="367" y="420" width="196" height="122" as="geometry" />
+        <mxCell id="Adapters_t4" value="HttpMembershipDirectory" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Adapters">
+          <mxGeometry y="88" width="290" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Adapters_t5" value="SimpleEventPublisher" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Adapters">
+          <mxGeometry y="108" width="290" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Adapters_t6" value="DataLakeEventListener" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Adapters">
+          <mxGeometry y="128" width="290" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ClockBox" value="&lt;b&gt;Clock / SystemClock&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="430" width="300" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="ClockBox_t1" value="ports.system.Clock" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockBox">
+          <mxGeometry y="28" width="300" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ClockBox_t2" value="adapters.system.SystemClock" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ClockBox">
+          <mxGeometry y="48" width="300" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Schedule" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Schedule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="640" width="320" height="162" as="geometry"/>
         </mxCell>
         <mxCell id="Schedule_t1" value="+ scheduleId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
-          <mxGeometry y="42" width="196" height="20" as="geometry" />
+          <mxGeometry y="42" width="320" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="Schedule_t2" value="+ organizationId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
-          <mxGeometry y="62" width="196" height="20" as="geometry" />
+          <mxGeometry y="62" width="320" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="Schedule_t3" value="+ name: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
-          <mxGeometry y="82" width="196" height="20" as="geometry" />
+          <mxGeometry y="82" width="320" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="Schedule_t4" value="+ rule: ScheduleRule" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
-          <mxGeometry y="102" width="196" height="20" as="geometry" />
+        <mxCell id="Schedule_t4" value="+ type: ScheduleType" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
+          <mxGeometry y="102" width="320" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ContinuousRule" value="&lt;b&gt;ContinuousRule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="721" y="420" width="196" height="48" as="geometry" />
+        <mxCell id="Schedule_t5" value="+ slots: List&amp;lt;TimeSlot&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
+          <mxGeometry y="122" width="320" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ContinuousRule_t1" value="corrido: un tramo diario" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ContinuousRule">
-          <mxGeometry y="28" width="196" height="20" as="geometry" />
+        <mxCell id="Schedule_t6" value="+ create(name, organizationId, type, slots)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Schedule">
+          <mxGeometry y="142" width="320" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="SplitRule" value="&lt;b&gt;SplitRule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="991" y="420" width="326" height="48" as="geometry" />
+        <mxCell id="TimeSlot" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;TimeSlot&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="640" width="300" height="102" as="geometry"/>
         </mxCell>
-        <mxCell id="SplitRule_t1" value="partido: varios tramos, la pausa no cuenta" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="SplitRule">
-          <mxGeometry y="28" width="326" height="20" as="geometry" />
+        <mxCell id="TimeSlot_t1" value="+ start: LocalTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="TimeSlot">
+          <mxGeometry y="42" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ShiftRule" value="&lt;b&gt;ShiftRule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="1392" y="420" width="326" height="48" as="geometry" />
+        <mxCell id="TimeSlot_t2" value="+ end: LocalTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="TimeSlot">
+          <mxGeometry y="62" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ShiftRule_t1" value="turno: rotación, la noche cruza medianoche" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ShiftRule">
-          <mxGeometry y="28" width="326" height="20" as="geometry" />
+        <mxCell id="TimeSlot_t3" value="+ name: Optional&amp;lt;String&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="TimeSlot">
+          <mxGeometry y="82" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="OnCallRule" value="&lt;b&gt;OnCallRule&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="1778" y="420" width="190" height="48" as="geometry" />
+        <mxCell id="ScheduleType" value="&amp;lt;&amp;lt;Enum&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ScheduleType&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="640" width="200" height="122" as="geometry"/>
         </mxCell>
-        <mxCell id="OnCallRule_t1" value="guardia: cobertura 24 h" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="OnCallRule">
-          <mxGeometry y="28" width="190" height="20" as="geometry" />
+        <mxCell id="ScheduleType_t1" value="CONTINUOUS" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ScheduleType">
+          <mxGeometry y="42" width="200" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="Assignment" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Assignment&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="370" y="622" width="190" height="122" as="geometry" />
+        <mxCell id="ScheduleType_t2" value="SPLIT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ScheduleType">
+          <mxGeometry y="62" width="200" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="Assignment_t1" value="+ personId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assignment">
-          <mxGeometry y="42" width="190" height="20" as="geometry" />
+        <mxCell id="ScheduleType_t3" value="SHIFTS" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ScheduleType">
+          <mxGeometry y="82" width="200" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="Assignment_t2" value="+ scheduleId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assignment">
-          <mxGeometry y="62" width="190" height="20" as="geometry" />
+        <mxCell id="ScheduleType_t4" value="ON_CALL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ScheduleType">
+          <mxGeometry y="102" width="200" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="Assignment_t3" value="+ from: LocalDate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assignment">
-          <mxGeometry y="82" width="190" height="20" as="geometry" />
+        <mxCell id="Exception" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ScheduleException&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="960" y="640" width="360" height="162" as="geometry"/>
         </mxCell>
-        <mxCell id="Assignment_t4" value="+ to: LocalDate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assignment">
-          <mxGeometry y="102" width="190" height="20" as="geometry" />
+        <mxCell id="Exception_t1" value="+ exceptionId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Exception">
+          <mxGeometry y="42" width="360" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ScheduleException" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ScheduleException&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
-          <mxGeometry x="724" y="622" width="190" height="102" as="geometry" />
+        <mxCell id="Exception_t2" value="+ organizationId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Exception">
+          <mxGeometry y="62" width="360" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ScheduleException_t1" value="+ personId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ScheduleException">
-          <mxGeometry y="42" width="190" height="20" as="geometry" />
+        <mxCell id="Exception_t3" value="+ personId: Optional&amp;lt;String&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Exception">
+          <mxGeometry y="82" width="360" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ScheduleException_t2" value="+ date: LocalDate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ScheduleException">
-          <mxGeometry y="62" width="190" height="20" as="geometry" />
+        <mxCell id="Exception_t4" value="+ date: LocalDate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Exception">
+          <mxGeometry y="102" width="360" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="ScheduleException_t3" value="+ kind: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="ScheduleException">
-          <mxGeometry y="82" width="190" height="20" as="geometry" />
+        <mxCell id="Exception_t5" value="+ slots: List&amp;lt;TimeSlot&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Exception">
+          <mxGeometry y="122" width="360" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="e0" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="ScheduleResolver">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Exception_t6" value="+ create(organizationId, personId, date, slots)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Exception">
+          <mxGeometry y="142" width="360" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="e1" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="Ports">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Assignment" value="&amp;lt;&amp;lt;Sealed interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Assignment&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="900" width="300" height="162" as="geometry"/>
         </mxCell>
-        <mxCell id="e2" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="ScheduleResolver" target="Ports">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Assignment_t1" value="+ assignmentId(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assignment">
+          <mxGeometry y="42" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="e3" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="ScheduleResolver" target="ScheduleRule">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Assignment_t2" value="+ organizationId(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assignment">
+          <mxGeometry y="62" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="e4" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="Adapters" target="Ports">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Assignment_t3" value="+ personId(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assignment">
+          <mxGeometry y="82" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="e5" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="ContinuousRule" target="ScheduleRule">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Assignment_t4" value="+ scheduleId(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assignment">
+          <mxGeometry y="102" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="e6" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="SplitRule" target="ScheduleRule">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Assignment_t5" value="+ covers(date): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assignment">
+          <mxGeometry y="122" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="e7" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="ShiftRule" target="ScheduleRule">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Assignment_t6" value="+ overlaps(from, to): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assignment">
+          <mxGeometry y="142" width="300" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="e8" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="OnCallRule" target="ScheduleRule">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Period" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;PeriodAssignment&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1120" width="420" height="102" as="geometry"/>
         </mxCell>
-        <mxCell id="e9" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="Schedule" target="ScheduleRule">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Period_t1" value="+ from: LocalDate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Period">
+          <mxGeometry y="42" width="420" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="e10" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="Assignment" target="Schedule">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Period_t2" value="+ to: LocalDate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Period">
+          <mxGeometry y="62" width="420" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="notes" value="Una regla explícita por tipo de horario (corrido, partido, turno, guardia), sin if dispersos. Las excepciones (festivo, baja) sobrescriben el día.&lt;br&gt;Solo ADMIN define y asigna (lo cumple el backend con X-Role). Todo lleva organization_id. Usa Clock y EventPublisher." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="20" y="824" width="1988" height="60" as="geometry" />
+        <mxCell id="Period_t3" value="+ create(organizationId, personId, scheduleId, from, to)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Period">
+          <mxGeometry y="82" width="420" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Day" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;DayAssignment&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="1120" width="420" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="Day_t1" value="+ date: LocalDate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Day">
+          <mxGeometry y="42" width="420" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Day_t2" value="+ shiftName: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Day">
+          <mxGeometry y="62" width="420" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Day_t3" value="+ create(organizationId, personId, scheduleId, date, shiftName)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Day">
+          <mxGeometry y="82" width="420" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Event" value="&amp;lt;&amp;lt;Sealed interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ScheduleEvent&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="960" y="900" width="360" height="122" as="geometry"/>
+        </mxCell>
+        <mxCell id="Event_t1" value="+ eventId(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Event">
+          <mxGeometry y="42" width="360" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Event_t2" value="+ occurredAt(): Instant" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Event">
+          <mxGeometry y="62" width="360" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Event_t3" value="+ personId(): String  (quien actúa)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Event">
+          <mxGeometry y="82" width="360" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Event_t4" value="+ organizationId(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Event">
+          <mxGeometry y="102" width="360" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Defined" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ScheduleDefined&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="930" y="1120" width="260" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="Defined_t1" value="+ scheduleId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Defined">
+          <mxGeometry y="42" width="260" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Defined_t2" value="+ type: ScheduleType" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Defined">
+          <mxGeometry y="62" width="260" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Assigned" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ScheduleAssigned&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="1120" width="300" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="Assigned_t1" value="+ assignmentId, assigneeId, scheduleId" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assigned">
+          <mxGeometry y="42" width="300" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Assigned_t2" value="+ from, to: LocalDate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assigned">
+          <mxGeometry y="62" width="300" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Assigned_t3" value="+ shiftName: Optional&amp;lt;String&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Assigned">
+          <mxGeometry y="82" width="300" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Added" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ExceptionAdded&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="1120" width="240" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="Added_t1" value="+ exceptionId: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Added">
+          <mxGeometry y="42" width="240" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Added_t2" value="+ assigneeId: Optional&amp;lt;String&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Added">
+          <mxGeometry y="62" width="240" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="Added_t3" value="+ date: LocalDate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="Added">
+          <mxGeometry y="82" width="240" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="e0" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="Resolver">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 4;" edge="1" parent="1" source="UseCases" target="Ports">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 4;" edge="1" parent="1" source="Resolver" target="Ports">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 4;" edge="1" parent="1" source="Resolver" target="Rule">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="Continuous" target="Rule">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="Split" target="Rule">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="Shift" target="Rule">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="OnCall" target="Rule">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;dashPattern=8 4;" edge="1" parent="1" source="Adapters" target="Ports">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Schedule" target="TimeSlot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Schedule" target="ScheduleType">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" value="" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Exception" target="TimeSlot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Period" target="Assignment">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e13" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Day" target="Assignment">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e14" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Defined" target="Event">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e15" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Assigned" target="Event">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e16" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Added" target="Event">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>
